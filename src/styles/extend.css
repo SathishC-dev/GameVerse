@@ -1,0 +1,348 @@
+/* ---------- Additive styles (new pages / routed views) ----------
+   These do not modify or override any class from the original design.
+   They reuse the same tokens (colors, fonts, radius:0, spacing rhythm)
+   so new screens look native to the original GameVerse design. */
+
+/* Page header used on Browse / Categories / Search / Wishlist / PlayZone / About */
+.page-head{
+  padding: 40px 0 8px;
+}
+.page-head h1{
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.page-head p{
+  color: var(--text-muted);
+  margin-top: 8px;
+  max-width: 56ch;
+}
+
+/* Filter bar (Browse page) */
+.filter-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap: 12px;
+  align-items:center;
+  margin: 24px 0 32px;
+  padding: 16px;
+  background: var(--bg-card);
+}
+.filter-group{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.filter-group label{
+  font-size: 0.68rem;
+  font-weight:700;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  color: var(--text-faint);
+}
+.filter-group select{
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: none;
+  padding: 9px 14px;
+  font-family: var(--font-nav);
+  font-size: 0.92rem;
+  min-width: 160px;
+}
+.filter-group select:focus{ outline: 2px solid #fff; }
+
+/* Empty / error state */
+.empty-state{
+  padding: 80px 24px;
+  text-align:center;
+  color: var(--text-muted);
+}
+.empty-state h3{
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: #fff;
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Pagination / load more */
+.load-more-wrap{
+  display:flex;
+  justify-content:center;
+  margin: 32px 0;
+}
+
+/* Skeleton loading */
+.skeleton{
+  background: linear-gradient(100deg, var(--bg-card) 30%, var(--bg-elevated) 50%, var(--bg-card) 70%);
+  background-size: 200% 100%;
+  animation: skeleton-shine 1.3s infinite ease-in-out;
+}
+@keyframes skeleton-shine{
+  0%{ background-position: 200% 0; }
+  100%{ background-position: -200% 0; }
+}
+.skeleton-card{
+  background: var(--bg-card);
+}
+.skeleton-cover{
+  aspect-ratio: 3/4;
+}
+.skeleton-line{
+  height: 12px;
+  margin: 14px;
+}
+.skeleton-line.short{ width: 40%; }
+
+/* Game Details page */
+.details-hero{
+  display:grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 32px;
+  margin-top: 24px;
+  background: var(--bg-elevated);
+}
+.details-cover{
+  position:relative;
+  aspect-ratio: 3/4;
+  background: linear-gradient(155deg, #333, #111 75%);
+  overflow:hidden;
+}
+.details-cover img{ width:100%; height:100%; object-fit:cover; }
+.details-body{
+  padding: 40px 40px 40px 0;
+  display:flex; flex-direction:column; gap:14px; justify-content:center;
+}
+.details-body h1{
+  font-family: var(--font-hero);
+  font-size: 2.1rem;
+  font-weight:400;
+}
+.details-body .genre-line{
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight:700;
+}
+.details-body p.desc{
+  color: var(--text-muted);
+  max-width: 64ch;
+}
+.details-specs{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+  margin-top: 8px;
+}
+.details-specs div{
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.details-specs strong{
+  display:block;
+  color: #fff;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.screenshot-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+.screenshot-grid img{
+  width:100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.reqs-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 20px;
+}
+.reqs-col{ background: var(--bg-card); padding: 20px; }
+.reqs-col h4{
+  font-family: var(--font-heading);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.reqs-col p{ color: var(--text-muted); font-size: 0.85rem; white-space: pre-line; line-height: 1.7; }
+
+/* Search page */
+.search-page-bar{
+  max-width: 520px;
+  margin: 0 0 32px;
+}
+
+/* PlayZone */
+.playzone-grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.playzone-card{
+  background: var(--bg-card);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition: transform .2s ease;
+}
+.playzone-card:hover{ transform: translateY(-6px); }
+.playzone-media{
+  aspect-ratio: 4/3;
+  background: linear-gradient(155deg, var(--c1,#333), var(--c2,#111) 75%);
+  display:flex; align-items:center; justify-content:center;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  letter-spacing:0.02em;
+  text-transform:uppercase;
+}
+.playzone-body{ padding: 16px; display:flex; flex-direction:column; gap: 10px; }
+.playzone-body h3{ font-family: var(--font-product); font-size: 1.3rem; font-weight:600; }
+.playzone-body p{ color: var(--text-muted); font-size: 0.85rem; flex:1; }
+
+.game-stage{
+  background: var(--bg-elevated);
+  padding: 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap: 16px;
+  margin-top: 24px;
+}
+.game-stage canvas{
+  background: #0a0a0a;
+  border: 1px solid var(--border);
+  max-width: 100%;
+}
+.game-hud{
+  display:flex;
+  gap: 24px;
+  font-family: var(--font-price);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.game-instructions{
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  text-align:center;
+}
+
+.ttt-board{
+  display:grid;
+  grid-template-columns: repeat(3, 96px);
+  grid-template-rows: repeat(3, 96px);
+  gap: 6px;
+}
+.ttt-cell{
+  background: var(--bg-card);
+  display:flex; align-items:center; justify-content:center;
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  color:#fff;
+  transition: background .15s ease;
+}
+.ttt-cell:hover{ background:#1f1f1f; }
+.ttt-cell:disabled{ cursor: default; }
+
+/* About page */
+.about-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 24px;
+}
+.about-card{
+  background: var(--bg-card);
+  padding: 24px;
+}
+.about-card h3{
+  font-family: var(--font-heading);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+.about-card p{ color: var(--text-muted); font-size: 0.88rem; }
+
+/* Not found */
+.notfound{
+  min-height: 50vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center;
+  gap: 12px;
+  padding: 60px 0;
+}
+.notfound .code{
+  font-family: var(--font-hero);
+  font-size: 5rem;
+}
+
+/* Active wishlist button state (reuses existing fav-btn.active visual language) */
+.fav-btn.active{ background:#fff; color:#0a0a0a; }
+.fav-btn.active svg{ stroke:#0a0a0a; }
+
+/* Responsive additions */
+@media (max-width: 1080px){
+  .playzone-grid{ grid-template-columns: repeat(2, 1fr); }
+  .details-hero{ grid-template-columns: 1fr; }
+  .screenshot-grid{ grid-template-columns: repeat(2, 1fr); }
+  .about-grid{ grid-template-columns: 1fr; }
+}
+@media (max-width: 620px){
+  .playzone-grid{ grid-template-columns: 1fr; }
+  .reqs-grid{ grid-template-columns: 1fr; }
+  .filter-bar{ flex-direction:column; align-items:stretch; }
+  .details-body{ padding: 24px; }
+}
+
+/* ---------- Game Card restyle: full-bleed image, rounded corners ---------- */
+.game-card{
+  border-radius: 14px;
+  background: #17171c;
+}
+.game-cover{
+  border-radius: 14px 14px 0 0;
+  aspect-ratio: 16/10;
+}
+.game-cover::after{
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 55%);
+}
+.fav-btn{
+  border-radius: 8px;
+  background: rgba(0,0,0,0.6);
+}
+.fav-btn:hover{ background: rgba(0,0,0,0.8); }
+.fav-btn.active{ background:#fff; }
+.platform-tags{
+  left:14px; bottom:14px;
+}
+.platform-tags .tag{
+  background:#000;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.game-meta{
+  background:#17171c;
+  padding: 18px 16px 20px;
+}
+.game-genre-row{ margin-bottom: 8px; }
+.genre{
+  color: var(--text-faint);
+  font-size: 0.72rem;
+}
+.game-title{
+  font-size: 1.35rem;
+  font-weight: 700;
+}
